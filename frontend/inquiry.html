@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>客戶詢價中心 - Aero 產品平台</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="header-merry">
+    <div class="header-top">
+      <h1>Aero 客戶詢價中心</h1>
+      <div id="user-panel" class="user-panel"></div>
+    </div>
+    <nav class="nav-bar">
+      <a href="/index.html">回商品首頁</a>
+      <a href="/inquiry.html" class="active">線上詢價單</a>
+      <a href="/admin.html">管理後台</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="box">
+      <h2>產品詢價單與數量試算</h2>
+      <form id="inquiry-form">
+        <div class="form-group">
+          <label for="customer-name">聯絡人姓名</label>
+          <input type="text" id="customer-name" required placeholder="例如：王大明" />
+        </div>
+        <div class="form-group">
+          <label for="company">公司 / 學校單位</label>
+          <input type="text" id="company" required placeholder="例如：暨大資工系" />
+        </div>
+        <div class="form-group">
+          <label for="email">聯絡 Email</label>
+          <input type="email" id="email" required placeholder="name@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="product-select">詢價產品</label>
+          <select id="product-select" required></select>
+        </div>
+        <div class="form-group">
+          <label for="quantity">採購數量</label>
+          <input type="number" id="quantity" min="1" value="2" required />
+        </div>
+
+        <div class="estimate-box">
+          <div>單價：<span id="unit-price">NT$ 0</span></div>
+          <div>固定物流處理費：NT$ 150</div>
+          <div style="margin-top:4px; font-size:16px;">
+            <strong>預估總金額（含運）：<span id="estimated-total" style="color:#b00020;">NT$ 0</span></strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">備註需求</label>
+          <textarea id="notes" rows="3" placeholder="例如：交期需求、開立統編..."></textarea>
+        </div>
+
+        <button type="submit">送出詢價單</button>
+        <span id="form-message" style="margin-left:10px;"></span>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2>詢價單狀態追蹤</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>單號</th>
+            <th>客戶 / 單位</th>
+            <th>產品</th>
+            <th>數量</th>
+            <th>預估總金額</th>
+            <th>狀態</th>
+            <th>業務回覆</th>
+            <th>建立時間</th>
+          </tr>
+        </thead>
+        <tbody id="inquiry-tbody">
+          <tr><td colspan="8">載入中...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/inquiry.js"></script>
+</body>
+</html>
