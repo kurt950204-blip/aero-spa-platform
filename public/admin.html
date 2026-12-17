@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理後台 - Aero 產品平台</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="header-admin">
+    <div class="header-top">
+      <h1>Aero 產品平台管理後台</h1>
+      <div id="user-panel" class="user-panel"></div>
+    </div>
+    <nav class="nav-bar">
+      <a href="/index.html">產品前台</a>
+      <a href="/inquiry.html">客戶詢價</a>
+      <a href="/admin.html" class="active">後台管理</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="box">
+      <h2>商品定價與上下架管理</h2>
+      <p class="muted">調整商品定價或切換上架狀態，儲存後立即生效。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>編號</th>
+            <th>產品名稱</th>
+            <th>分類</th>
+            <th>目前狀態</th>
+            <th>定價 (NT$)</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="admin-products-tbody">
+          <tr><td colspan="6">載入中...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="box">
+      <h2>客戶詢價單管理</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>單號</th>
+            <th>客戶 / 單位</th>
+            <th>產品 / 數量</th>
+            <th>預估總金額</th>
+            <th>狀態</th>
+            <th>回覆內容</th>
+            <th>儲存</th>
+          </tr>
+        </thead>
+        <tbody id="admin-inquiries-tbody">
+          <tr><td colspan="7">載入中...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

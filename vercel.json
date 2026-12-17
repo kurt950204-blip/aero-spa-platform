@@ -1,12 +1,7 @@
 {
-  "functions": {
-    "api/index.py": {
-      "includeFiles": "{backend/**,database/**,frontend/**}"
-    }
-  },
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/api/(.*)",
       "destination": "/api/index.py"
     }
   ]

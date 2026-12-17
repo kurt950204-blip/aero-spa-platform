@@ -45,9 +45,3 @@ def health():
     }
 
 
-@app.get("/")
-def root():
-    return RedirectResponse(url="/index.html")
-
-
-app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

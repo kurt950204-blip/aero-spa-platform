@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aero 整合產品展示與詢價平台 (SPA)</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <h1>Aero 產品展示與企業詢價平台</h1>
+      <div id="user-panel" class="user-panel"></div>
+    </div>
+    <nav class="nav-bar">
+      <a href="#products" class="nav-link active" data-view="products">產品展示</a>
+      <a href="#inquiry" class="nav-link" data-view="inquiry">客戶詢價</a>
+      <a href="#admin" class="nav-link" data-view="admin">後台管理</a>
+    </nav>
+  </header>
+
+  <div class="mpa-status-bar">
+    <span>目前架構：統一風格單頁式應用（SPA App Shell）</span>
+    <span id="db-mode-badge">資料庫狀態檢查中...</span>
+  </div>
+
+  <main class="container">
+    <!-- 視圖 1：產品展示 -->
+    <section id="view-products" class="spa-view">
+      <div class="box">
+        <h2>Aero 新品規格與篩選</h2>
+        <div class="filter-row">
+          <label for="category-select">分類：</label>
+          <select id="category-select">
+            <option value="全部">全部</option>
+            <option value="輸入裝置">輸入裝置</option>
+            <option value="簡報配件">簡報配件</option>
+            <option value="儲存裝置">儲存裝置</option>
+            <option value="音訊裝置">音訊裝置</option>
+            <option value="電腦主機">電腦主機</option>
+          </select>
+          <label for="keyword-input">關鍵字：</label>
+          <input type="text" id="keyword-input" placeholder="搜尋產品名稱、編號或特色" />
+          <button type="button" id="btn-search">篩選</button>
+        </div>
+        <div id="product-grid" class="product-grid">載入中...</div>
+      </div>
+
+      <div class="box">
+        <h2>詢價暫存清單</h2>
+        <ul id="draft-list">
+          <li class="muted">尚未加入任何產品</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 視圖 2：客戶詢價 -->
+    <section id="view-inquiry" class="spa-view" style="display:none;">
+      <div class="box">
+        <h2>產品詢價單與數量試算</h2>
+        <form id="inquiry-form">
+          <div class="form-group">
+            <label for="customer-name">聯絡人姓名</label>
+            <input type="text" id="customer-name" required placeholder="請輸入姓名" />
+          </div>
+          <div class="form-group">
+            <label for="company">公司 / 學校單位</label>
+            <input type="text" id="company" required placeholder="請輸入單位名稱" />
+          </div>
+          <div class="form-group">
+            <label for="email">聯絡 Email</label>
+            <input type="email" id="email" required placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="product-select">詢價產品（僅顯示上架中商品）</label>
+            <select id="product-select" required></select>
+          </div>
+          <div class="form-group">
+            <label for="quantity">採購數量</label>
+            <input type="number" id="quantity" value="2" min="1" required />
+          </div>
+
+          <div class="estimate-box">
+            <div>單價：<strong id="unit-price">NT$ 0</strong></div>
+            <div>固定物流處理費：<strong>NT$ 150</strong></div>
+            <div style="margin-top:6px; font-size:16px;">
+              預估總金額（含運）：<strong id="estimated-total" data-raw-total="0">NT$ 0</strong>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">備註需求</label>
+            <textarea id="notes" rows="3" placeholder="例如：交期需求、客製化需求等"></textarea>
+          </div>
+
+          <button type="submit">送出詢價單</button>
+          <span id="form-message" style="margin-left:10px; font-weight:bold;"></span>
+        </form>
+      </div>
+
+      <div class="box">
+        <h2>詢價單狀態追蹤</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>單號</th>
+              <th>客戶 / 單位</th>
+              <th>產品</th>
+              <th>數量</th>
+              <th>預估總金額</th>
+              <th>狀態</th>
+              <th>業務回覆</th>
+              <th>建立時間</th>
+            </tr>
+          </thead>
+          <tbody id="inquiry-tbody">
+            <tr><td colspan="8">載入中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 視圖 3：後台管理 -->
+    <section id="view-admin" class="spa-view" style="display:none;">
+      <div id="admin-auth-notice" class="notice-warn" style="display:none;">
+        提示：建議先於右上角登入管理員帳號（例如 <strong>jack</strong> / <strong>aero123</strong>）再進行管理操作。
+      </div>
+
+      <div class="box">
+        <h2>商品定價與上下架管理</h2>
+        <p class="muted">調整商品定價或切換上架狀態，儲存後立即寫入資料庫並同步更新前台與詢價選單。</p>
+        <table>
+          <thead>
+            <tr>
+              <th>編號</th>
+              <th>產品名稱</th>
+              <th>分類</th>
+              <th>目前狀態</th>
+              <th>定價 (NT$)</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-tbody">
+            <tr><td colspan="6">載入中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box">
+        <h2>客戶詢價單管理</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>單號</th>
+              <th>客戶 / 單位</th>
+              <th>產品 / 數量</th>
+              <th>預估總金額</th>
+              <th>狀態</th>
+              <th>回覆內容</th>
+              <th>儲存</th>
+            </tr>
+          </thead>
+          <tbody id="admin-inquiries-tbody">
+            <tr><td colspan="7">載入中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
